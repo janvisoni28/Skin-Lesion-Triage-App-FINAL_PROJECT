@@ -5,7 +5,8 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
 
 
-load_dotenv()
+if os.getenv("APP_ENV") != "production":
+    load_dotenv()
 
 BACKEND_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATABASE_URL = os.getenv("DATABASE_URL") or f"sqlite:///{os.path.join(BACKEND_DIR, 'skintriage.db')}"
