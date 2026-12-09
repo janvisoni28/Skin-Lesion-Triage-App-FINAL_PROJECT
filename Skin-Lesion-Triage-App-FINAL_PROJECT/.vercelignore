@@ -1,0 +1,9 @@
+.venv/
+.vscode/
+__pycache__/
+backend/
+main.py
+model_training/
+requirements.txt
+skintriage.db
+start_app.bat

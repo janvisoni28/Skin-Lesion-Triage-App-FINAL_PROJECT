@@ -1,8 +1,10 @@
+import os
+from pathlib import Path
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
-from pathlib import Path
 
 try:
     from .routes.auth import router as auth_router
@@ -25,14 +27,21 @@ Base.metadata.create_all(bind=engine)
 # CORS
 # ================================
 
+frontend_origins = [
+    "http://127.0.0.1:5501",
+    "http://localhost:5501",
+    "http://127.0.0.1:5500",
+    "http://localhost:5500",
+]
+frontend_origins.extend(
+    origin.strip()
+    for origin in os.getenv("FRONTEND_ORIGINS", "").split(",")
+    if origin.strip()
+)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://127.0.0.1:5501",
-        "http://localhost:5501",
-        "http://127.0.0.1:5500",
-        "http://localhost:5500",
-    ],
+    allow_origins=frontend_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -63,8 +72,5 @@ def home():
 
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
-
-for folder_name in ("LandingPage", "Authentication", "Dashboard"):
-    folder = PROJECT_DIR / folder_name
-    if folder.exists():
-        app.mount(f"/{folder_name}", StaticFiles(directory=folder, html=True), name=folder_name)
+PUBLIC_DIR = PROJECT_DIR / "public"
+app.mount("/", StaticFiles(directory=PUBLIC_DIR, html=True), name="frontend")
