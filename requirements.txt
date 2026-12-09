@@ -1,0 +1,1 @@
+-r Skin-Lesion-Triage-App-FINAL_PROJECT/requirements.txt

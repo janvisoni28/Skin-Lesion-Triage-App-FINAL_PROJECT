@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from pathlib import Path
 
@@ -58,9 +59,7 @@ app.include_router(prediction_router)
 
 @app.get("/")
 def home():
-    return {
-        "message": "Skin Lesion Triage Backend is Running"
-    }
+    return RedirectResponse(url="/LandingPage/index.html")
 
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
